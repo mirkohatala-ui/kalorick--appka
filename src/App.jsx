@@ -2,6 +2,7 @@ import { useState } from 'react'
 import DayScreen from './DayScreen.jsx'
 import MyScreen from './MyScreen.jsx'
 import SettingsScreen from './SettingsScreen.jsx'
+import SyncCard from './SyncCard.jsx'
 import WeightScreen from './WeightScreen.jsx'
 import { useStore } from './storage.js'
 
@@ -36,7 +37,7 @@ export default function App() {
         {tab === 'den' && <DayScreen store={store} />}
         {tab === 'vaha' && <WeightScreen store={store} />}
         {tab === 'jedla' && <MyScreen store={store} />}
-        {tab === 'nastavenia' && <SettingsScreen store={store} />}
+        {tab === 'nastavenia' && <SettingsScreen store={store} sync={<SyncCard sync={store.sync} />} />}
       </main>
       <nav className="tabs">
         {TABS.map((t) => (

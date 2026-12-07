@@ -9,10 +9,10 @@ const FIELDS = [
 ]
 
 // Ručné zadanie položky. Pri režime „na 100 g“ sa dá potravina uložiť medzi moje.
-export default function ManualForm({ meal, initialName = '', onSave, onSaveFood }) {
+export default function ManualForm({ meal, initialName = '', code = '', onSave, onSaveFood }) {
   const [name, setName] = useState(initialName)
   const [amount, setAmount] = useState('')
-  const [mode, setMode] = useState('total')
+  const [mode, setMode] = useState(code ? 'per100' : 'total')
   const [vals, setVals] = useState({ kcal: '', protein: '', carbs: '', fat: '' })
   const [remember, setRemember] = useState(true)
 
@@ -25,7 +25,16 @@ export default function ManualForm({ meal, initialName = '', onSave, onSaveFood 
   const save = (e) => {
     e.preventDefault()
     if (!canSave) return
-    if (mode === 'per100' && remember) onSaveFood({ name: name.trim(), brand: '', per100, servingG: g, servingName: 'porcia', lastUsed: Date.now() })
+    if (mode === 'per100' && remember)
+      onSaveFood({
+        name: name.trim(),
+        brand: '',
+        code: code || undefined,
+        per100,
+        servingG: g,
+        servingName: 'porcia',
+        lastUsed: Date.now(),
+      })
     onSave({ meal, name: name.trim(), amount: g || null, ...result })
   }
 

@@ -42,8 +42,9 @@ export function toFood(p) {
   }
 }
 
-async function getJson(url) {
+async function getJson(url, allow404 = false) {
   const res = await fetch(url, { headers: { Accept: 'application/json' } })
+  if (allow404 && res.status === 404) return null
   if (res.status === 429) throw new Error('Príliš veľa hľadaní naraz, skús o minútu.')
   if (!res.ok) throw new Error(`Open Food Facts neodpovedá (${res.status}).`)
   return res.json()
@@ -70,7 +71,10 @@ export async function searchOff(query) {
 }
 
 export async function productByCode(code) {
-  const data = await getJson(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${FIELDS}`)
-  if (data.status !== 1 && !data.product) return null
+  const data = await getJson(
+    `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${FIELDS}`,
+    true,
+  )
+  if (!data || !data.product) return null
   return toFood({ code, ...data.product })
 }

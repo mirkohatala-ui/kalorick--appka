@@ -2,13 +2,10 @@ import { useMemo, useState } from 'react'
 import AmountForm from './AmountForm.jsx'
 import { kcal } from './format.js'
 import ManualForm from './ManualForm.jsx'
-import { searchOff } from './off.js'
+import { productByCode, searchOff } from './off.js'
+import Scanner from './Scanner.jsx'
 
-const norm = (s) =>
-  (s || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 export function FoodRow({ food, onClick }) {
   return (
@@ -35,6 +32,8 @@ export default function AddItemSheet({ meal, store, onSave, onClose }) {
   const [selected, setSelected] = useState(null)
   const [offResults, setOffResults] = useState(null)
   const [offState, setOffState] = useState({ loading: false, error: '' })
+  const [scanning, setScanning] = useState(false)
+  const [scan, setScan] = useState({ code: '', loading: false, message: '', name: '' })
 
   const myFoods = useMemo(() => {
     const q = norm(query.trim())
@@ -61,6 +60,32 @@ export default function AddItemSheet({ meal, store, onSave, onClose }) {
     setStage('amount')
   }
 
+  const onScanned = async (code) => {
+    setScanning(false)
+    const mine = store.data.foods.find((f) => f.code === code)
+    if (mine) return pick(mine)
+    setScan({ code, loading: true, message: '', name: '' })
+    try {
+      const food = await productByCode(code)
+      if (food && food.hasNutrition) {
+        setScan({ code: '', loading: false, message: '', name: '' })
+        return pick(food)
+      }
+      setScan({
+        code,
+        loading: false,
+        name: food?.name || '',
+        message: food
+          ? `„${food.name}“ je v Open Food Facts bez nutričných hodnôt. Opíš ich z obalu (na 100 g), appka si ich pri tomto kóde zapamätá.`
+          : `Kód ${code} sa v Open Food Facts nenašiel. Opíš hodnoty z obalu (na 100 g), appka si ich pri tomto kóde zapamätá.`,
+      })
+      setStage('manual')
+    } catch (err) {
+      setScan({ code: '', loading: false, message: '', name: '' })
+      setOffState({ loading: false, error: err.message || 'Načítanie produktu zlyhalo.' })
+    }
+  }
+
   const saveFromFood = (item) => {
     // Potravinu si zapamätáme (OFF produkty sa tak pridajú medzi moje) a označíme ako naposledy použitú.
     store.saveFood({ ...selected, lastUsed: Date.now() })
@@ -79,18 +104,24 @@ export default function AddItemSheet({ meal, store, onSave, onClose }) {
 
         {stage === 'search' && (
           <>
-            <form className="searchbar" onSubmit={searchOnline}>
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setOffResults(null)
-                }}
-                placeholder="Hľadať potravinu…"
-                enterKeyHint="search"
-              />
-            </form>
+            <div className="scan-btn">
+              <form className="searchbar" onSubmit={searchOnline}>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value)
+                    setOffResults(null)
+                  }}
+                  placeholder="Hľadať potravinu…"
+                  enterKeyHint="search"
+                />
+              </form>
+              <button onClick={() => setScanning(true)} aria-label="Skenovať čiarový kód">
+                ▦
+              </button>
+            </div>
+            {scan.loading && <p className="info">Hľadám kód {scan.code}…</p>}
 
             <h3 className="list-title">Moje potraviny</h3>
             {myFoods.length > 0 ? (
@@ -133,8 +164,18 @@ export default function AddItemSheet({ meal, store, onSave, onClose }) {
         )}
 
         {stage === 'manual' && (
-          <ManualForm meal={meal} initialName={query.trim()} onSave={onSave} onSaveFood={store.saveFood} />
+          <>
+            {scan.message && <p className="info">{scan.message}</p>}
+            <ManualForm
+              meal={meal}
+              initialName={scan.name || query.trim()}
+              code={scan.code}
+              onSave={onSave}
+              onSaveFood={store.saveFood}
+            />
+          </>
         )}
+        {scanning && <Scanner onDetected={onScanned} onClose={() => setScanning(false)} />}
       </div>
     </div>
   )

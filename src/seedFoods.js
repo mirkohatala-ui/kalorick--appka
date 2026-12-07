@@ -11,7 +11,7 @@ const f = (name, brand, kcal, protein, carbs, fat, servingG, servingName) => ({
 export const SEED_FOODS = [
   // Moje produkty zo zadania
   f('Protein Cookie citrón a biela čokoláda', 'GymBeam MoiMüv', 400, 24, 44, 15, 75, '1 kus'),
-  f('ASAP Raw Bar jahoda', 'GymBeam', 356, 6, 60, 10, 45, '1 tyčinka'),
+  f('ASAP Raw Bar jahoda', 'GymBeam', 398, 6.5, 72, 7.1, 45, '1 tyčinka'),
   f('Protein Wafer jahoda', 'GymBeam MoiMüv', 470, 30, 38, 22, 40, '1 kus'),
   f('Acidko vanilka', 'Rajo', 85, 3, 13, 2, 450, '1 balenie'),
   f('Morčacia šunka', '', 105, 19, 1, 2.5, 70, 'porcia'),

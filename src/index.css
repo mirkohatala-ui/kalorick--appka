@@ -30,8 +30,6 @@ button { font: inherit; }
   margin-bottom: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
-.summary { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--muted); }
-.summary .big { font-size: 26px; font-weight: 700; color: var(--text); }
 .meal h2 { margin: 0; font-size: 18px; }
 .add {
   min-height: 44px;
@@ -118,3 +116,17 @@ button { font: inherit; }
 .calc { margin: 0 0 10px; font-size: 15px; }
 .primary { width: 100%; min-height: 52px; border: none; border-radius: 12px; background: var(--green); color: white; font-size: 18px; font-weight: 700; }
 .primary:disabled { opacity: 0.4; }
+
+/* Prehľad dňa */
+.main-metric { margin-bottom: 12px; }
+.metric-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--muted); font-size: 15px; margin-bottom: 6px; }
+.metric-line .big { font-size: 26px; font-weight: 700; color: var(--text); }
+.metric-line .remain { font-size: 14px; color: var(--text); text-align: right; }
+.metric-line.small { font-size: 14px; margin-bottom: 4px; }
+.metric-line.small b { color: var(--text); }
+.bar { height: 10px; background: #edf2f7; border-radius: 5px; overflow: hidden; }
+.minor .bar { height: 6px; }
+.fill { height: 100%; background: #68a37f; border-radius: 5px; transition: width 0.3s; }
+.fill.ok { background: var(--green); }
+.fill.over { background: #dd6b20; }
+.minor { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

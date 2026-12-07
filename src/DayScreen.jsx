@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import AddItemSheet from './AddItemSheet.jsx'
+import DaySummary from './DaySummary.jsx'
+import { DEFAULT_GOALS } from './goals.js'
 import { dayKey, dayLabel, grams, kcal, longDate, shiftDay, sum } from './format.js'
 
 const MEALS = ['Raňajky', 'Desiata', 'Obed', 'Olovrant', 'Večera', 'Pred spaním']
-
-const GOALS = { kcal: 3000, protein: 150 }
 
 export default function DayScreen({ store }) {
   const [day, setDay] = useState(() => dayKey(new Date()))
@@ -31,14 +31,7 @@ export default function DayScreen({ store }) {
         </button>
       </div>
 
-      <section className="card summary">
-        <div>
-          <span className="big">{kcal(total.kcal)}</span> / {kcal(GOALS.kcal)} kcal
-        </div>
-        <div>
-          <span className="big">{grams(total.protein)}</span> / {GOALS.protein} g bielkovín
-        </div>
-      </section>
+      <DaySummary total={total} goals={DEFAULT_GOALS} />
 
       {MEALS.map((m) => {
         const list = items.filter((i) => i.meal === m)

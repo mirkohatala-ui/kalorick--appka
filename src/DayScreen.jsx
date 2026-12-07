@@ -79,6 +79,7 @@ export default function DayScreen({ store }) {
       {adding && (
         <AddItemSheet
           meal={adding}
+          store={store}
           onClose={() => setAdding(null)}
           onSave={(item) => {
             store.addItem(day, item)

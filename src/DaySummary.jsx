@@ -1,5 +1,7 @@
 import { grams, kcal } from './format.js'
 
+const whole = (n) => kcal(Math.round(n))
+
 function Bar({ value, goal, min, max }) {
   const pct = Math.min(100, (value / goal) * 100)
   const over = max ? value > max : value > goal * 1.05
@@ -41,7 +43,7 @@ export default function DaySummary({ total, goals }) {
             <span className="big">{grams(total.protein)}</span> / {goals.proteinMin}–{goals.proteinMax} g bielkovín
           </span>
           <span className="remain">
-            {remainingText(total.protein, goals.protein, 'g', grams, goals.proteinMin, goals.proteinMax)}
+            {remainingText(total.protein, goals.protein, 'g', whole, goals.proteinMin, goals.proteinMax)}
           </span>
         </div>
         <Bar value={total.protein} goal={goals.protein} min={goals.proteinMin} max={goals.proteinMax} />

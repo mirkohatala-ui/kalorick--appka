@@ -46,3 +46,13 @@ export function sum(items) {
     { kcal: 0, protein: 0, carbs: 0, fat: 0 },
   )
 }
+
+export function macrosFor(food, g) {
+  const k = g / 100
+  return {
+    kcal: food.per100.kcal * k,
+    protein: food.per100.protein * k,
+    carbs: food.per100.carbs * k,
+    fat: food.per100.fat * k,
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import DayScreen from './DayScreen.jsx'
+import FoodsScreen from './FoodsScreen.jsx'
 import { useStore } from './storage.js'
 
 const TABS = [
@@ -35,7 +36,7 @@ export default function App() {
         )}
         {tab === 'den' && <DayScreen store={store} />}
         {tab === 'vaha' && <Placeholder text="Tu bude ranný zápis hmotnosti a týždenný priemer." />}
-        {tab === 'jedla' && <Placeholder text="Tu budú tvoje potraviny, recepty z meal prepu a šablóny jedál." />}
+        {tab === 'jedla' && <FoodsScreen store={store} />}
         {tab === 'nastavenia' && <Placeholder text="Tu budú denné ciele, záloha a export dát." />}
       </main>
       <nav className="tabs">

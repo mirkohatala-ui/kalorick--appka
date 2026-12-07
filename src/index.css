@@ -130,3 +130,64 @@ button { font: inherit; }
 .fill.ok { background: var(--green); }
 .fill.over { background: #dd6b20; }
 .minor { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Vyhľadávanie potravín */
+.searchbar { margin-bottom: 10px; }
+.searchbar input {
+  width: 100%;
+  font-size: 18px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e0;
+  border-radius: 12px;
+  background: white;
+  -webkit-appearance: none;
+}
+.list-title { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 12px 0 6px; }
+.food-list { list-style: none; margin: 0 0 10px; padding: 0; background: white; border-radius: 12px; overflow: hidden; }
+.card .food-list { margin: 0; }
+.food-list li + li { border-top: 1px solid #edf2f7; }
+.food-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  min-height: 56px;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--text);
+}
+.food-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.food-name { font-size: 16px; overflow-wrap: anywhere; }
+.food-sub { font-size: 13px; color: var(--muted); }
+.food-kcal { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #feebc8; color: #9c4221; font-size: 11px; font-weight: 600; }
+.secondary {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 10px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: white;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 600;
+}
+.secondary:disabled { opacity: 0.4; }
+.danger { width: 100%; min-height: 48px; margin-top: 10px; border: none; border-radius: 12px; background: #fff5f5; color: #c53030; font-size: 16px; }
+.error { color: #c53030; font-size: 14px; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.back { padding: 0; margin-bottom: 4px; }
+.food-title { font-size: 18px; margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chips button { min-height: 40px; padding: 0 14px; border: 1px solid #cbd5e0; border-radius: 20px; background: white; font-size: 15px; color: var(--text); }
+.chips button.on { border-color: var(--green); background: #e6f4ea; color: var(--green); font-weight: 600; }
+.result { margin: 4px 0 12px; font-size: 16px; }
+.result .big { font-size: 28px; font-weight: 700; }
+.check { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 16px; min-height: 44px; }
+.check input { width: 22px; height: 22px; accent-color: var(--green); }
+.hint-box { background: #fffaf0; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 10px; }
+.primary + .hint-box, .primary + .card { margin-top: 10px; }

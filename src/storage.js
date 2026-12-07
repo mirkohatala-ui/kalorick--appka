@@ -109,6 +109,15 @@ export function useStore() {
 
   const removeFood = (id) => setData((d) => ({ ...d, foods: d.foods.filter((f) => f.id !== id) }))
 
+  // Hmotnosť: jeden údaj na deň; null zmaže.
+  const setWeight = (day, kg) =>
+    setData((d) => {
+      const weights = { ...(d.weights || {}) }
+      if (kg == null) delete weights[day]
+      else weights[day] = kg
+      return { ...d, weights }
+    })
+
   const saveRecipe = (r) => setData((d) => ({ ...d, recipes: upsert(d.recipes, r) }))
   const removeRecipe = (id) => setData((d) => ({ ...d, recipes: d.recipes.filter((r) => r.id !== id) }))
   const saveTemplate = (t) => setData((d) => ({ ...d, templates: upsert(d.templates, t) }))
@@ -125,5 +134,6 @@ export function useStore() {
     removeRecipe,
     saveTemplate,
     removeTemplate,
+    setWeight,
   }
 }

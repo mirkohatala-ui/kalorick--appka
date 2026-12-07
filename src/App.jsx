@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import DayScreen from './DayScreen.jsx'
 import MyScreen from './MyScreen.jsx'
+import WeightScreen from './WeightScreen.jsx'
 import { useStore } from './storage.js'
 
 const TABS = [
@@ -36,7 +37,7 @@ export default function App() {
           </div>
         )}
         {tab === 'den' && <DayScreen store={store} />}
-        {tab === 'vaha' && <Placeholder text="Tu bude ranný zápis hmotnosti a týždenný priemer." />}
+        {tab === 'vaha' && <WeightScreen store={store} />}
         {tab === 'jedla' && <MyScreen store={store} />}
         {tab === 'nastavenia' && <Placeholder text="Tu budú denné ciele, záloha a export dát." />}
       </main>

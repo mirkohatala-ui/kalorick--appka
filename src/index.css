@@ -236,3 +236,16 @@ button { font: inherit; }
 .chips.quick { margin: 10px 0 0; }
 .chips.quick button { border-color: var(--green); color: var(--green); }
 .primary + .muted { margin: 10px 4px; }
+
+/* Hmotnosť */
+.weight-input { font-size: 28px !important; font-weight: 700; text-align: center; min-height: 60px !important; }
+.field input[type='date'] { -webkit-appearance: none; text-align: left; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stats > div { display: flex; flex-direction: column; }
+.stats .label { font-size: 13px; color: var(--muted); }
+.stats .big { font-size: 28px; font-weight: 700; }
+.advice { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 15px; background: #edf2f7; }
+.advice.ok { background: #e6f4ea; }
+.advice.up { background: #ebf8ff; }
+.advice.down { background: #fffaf0; }
+.plain { border: none; background: none; text-align: left; padding: 0; color: var(--text); font: inherit; }

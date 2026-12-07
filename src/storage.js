@@ -118,6 +118,9 @@ export function useStore() {
       return { ...d, weights }
     })
 
+  const setGoals = (goals) => setData((d) => ({ ...d, goals }))
+  const replaceAll = (next) => setData(migrate(next))
+
   const saveRecipe = (r) => setData((d) => ({ ...d, recipes: upsert(d.recipes, r) }))
   const removeRecipe = (id) => setData((d) => ({ ...d, recipes: d.recipes.filter((r) => r.id !== id) }))
   const saveTemplate = (t) => setData((d) => ({ ...d, templates: upsert(d.templates, t) }))
@@ -135,5 +138,7 @@ export function useStore() {
     saveTemplate,
     removeTemplate,
     setWeight,
+    setGoals,
+    replaceAll,
   }
 }

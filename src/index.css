@@ -249,3 +249,5 @@ button { font: inherit; }
 .advice.up { background: #ebf8ff; }
 .advice.down { background: #fffaf0; }
 .plain { border: none; background: none; text-align: left; padding: 0; color: var(--text); font: inherit; }
+.secondary.apply { margin: 10px 0 0; }
+.settings-msg { margin: 10px 0 0; }

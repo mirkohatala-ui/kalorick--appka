@@ -39,7 +39,7 @@ export default function DayScreen({ store }) {
         </button>
       </div>
 
-      <DaySummary total={total} goals={DEFAULT_GOALS} />
+      <DaySummary total={total} goals={{ ...DEFAULT_GOALS, ...store.data.goals }} />
 
       {MEALS.map((m) => {
         const list = items.filter((i) => i.meal === m)

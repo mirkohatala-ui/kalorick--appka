@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { dayKey, dayLabel, longDate, parseNum } from './format.js'
+import { dayKey, dayLabel, kcal, longDate, parseNum } from './format.js'
+import { DEFAULT_GOALS } from './goals.js'
 import { fmt, sign, weightStats } from './weight.js'
 
 export default function WeightScreen({ store }) {
@@ -8,6 +9,8 @@ export default function WeightScreen({ store }) {
   const [value, setValue] = useState(() => (weights[day] ? fmt(weights[day]) : ''))
   const [saved, setSaved] = useState(false)
   const stats = weightStats(weights)
+  const goals = { ...DEFAULT_GOALS, ...store.data.goals }
+  const delta = stats.advice.kind === 'up' ? 200 : stats.advice.kind === 'down' ? -150 : 0
   const kg = parseNum(value)
   const valid = kg >= 30 && kg <= 250
 
@@ -73,6 +76,18 @@ export default function WeightScreen({ store }) {
           </div>
         </div>
         <p className={`advice ${stats.advice.kind}`}>{stats.advice.text}</p>
+        {delta !== 0 && (
+          <button
+            className="secondary apply"
+            onClick={() => {
+              if (window.confirm(`Zmeniť denný cieľ z ${kcal(goals.kcal)} na ${kcal(goals.kcal + delta)} kcal?`)) {
+                store.setGoals({ ...goals, kcal: goals.kcal + delta, carbs: Math.round(goals.carbs + delta / 4) })
+              }
+            }}
+          >
+            Upraviť cieľ na {kcal(goals.kcal + delta)} kcal
+          </button>
+        )}
       </section>
 
       {history.length > 0 && (

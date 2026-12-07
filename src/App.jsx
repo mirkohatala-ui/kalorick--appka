@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import DayScreen from './DayScreen.jsx'
 import MyScreen from './MyScreen.jsx'
+import SettingsScreen from './SettingsScreen.jsx'
 import WeightScreen from './WeightScreen.jsx'
 import { useStore } from './storage.js'
 
@@ -13,10 +14,6 @@ const TABS = [
 
 function isStandalone() {
   return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches
-}
-
-function Placeholder({ text }) {
-  return <p className="note">{text}</p>
 }
 
 export default function App() {
@@ -39,7 +36,7 @@ export default function App() {
         {tab === 'den' && <DayScreen store={store} />}
         {tab === 'vaha' && <WeightScreen store={store} />}
         {tab === 'jedla' && <MyScreen store={store} />}
-        {tab === 'nastavenia' && <Placeholder text="Tu budú denné ciele, záloha a export dát." />}
+        {tab === 'nastavenia' && <SettingsScreen store={store} />}
       </main>
       <nav className="tabs">
         {TABS.map((t) => (

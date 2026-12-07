@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FoodRow } from './AddItemSheet.jsx'
+import { FoodRow } from './FoodSearch.jsx'
 import { parseNum } from './format.js'
 
 const NUM_FIELDS = [
@@ -56,7 +56,12 @@ function FoodEditor({ food, onSave, onDelete, onClose }) {
           {NUM_FIELDS.map((f) => (
             <label className="field" key={f.id}>
               <span>{f.label}</span>
-              <input value={vals[f.id]} onChange={(e) => setVals({ ...vals, [f.id]: e.target.value })} inputMode="decimal" placeholder="0" />
+              <input
+                value={vals[f.id]}
+                onChange={(e) => setVals({ ...vals, [f.id]: e.target.value })}
+                inputMode="decimal"
+                placeholder="0"
+              />
             </label>
           ))}
         </div>
@@ -64,7 +69,12 @@ function FoodEditor({ food, onSave, onDelete, onClose }) {
         <div className="grid">
           <label className="field">
             <span>Gramy</span>
-            <input value={servingG} onChange={(e) => setServingG(e.target.value)} inputMode="decimal" placeholder="napr. 75" />
+            <input
+              value={servingG}
+              onChange={(e) => setServingG(e.target.value)}
+              inputMode="decimal"
+              placeholder="napr. 75"
+            />
           </label>
           <label className="field">
             <span>Názov porcie</span>
@@ -102,7 +112,12 @@ export default function FoodsScreen({ store }) {
   return (
     <>
       <div className="searchbar">
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Hľadať v mojich potravinách…" />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Hľadať v mojich potravinách…"
+        />
       </div>
       <button className="primary" onClick={() => setEditing({})}>
         + Nová potravina
@@ -120,7 +135,6 @@ export default function FoodsScreen({ store }) {
           ))}
         </ul>
       </section>
-      <p className="note">Recepty z meal prepu a šablóny jedál pribudnú v kroku 6.</p>
       {editing && (
         <FoodEditor
           food={editing.id ? editing : null}

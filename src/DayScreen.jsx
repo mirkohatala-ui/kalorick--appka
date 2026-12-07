@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AddItemSheet from './AddItemSheet.jsx'
 import DaySummary from './DaySummary.jsx'
 import { DEFAULT_GOALS } from './goals.js'
+import { templateEntries } from './recipes.js'
 import { dayKey, dayLabel, grams, kcal, longDate, shiftDay, sum } from './format.js'
 
 const MEALS = ['Raňajky', 'Desiata', 'Obed', 'Olovrant', 'Večera', 'Pred spaním']
@@ -11,6 +12,13 @@ export default function DayScreen({ store }) {
   const [adding, setAdding] = useState(null) // názov jedla, do ktorého pridávam
   const items = store.data.days[day] || []
   const total = sum(items)
+
+  const quick = (meal) => (store.data.templates || []).filter((t) => t.meal === meal)
+  const addTemplate = (t, meal) =>
+    store.addItems(
+      day,
+      templateEntries(t, store.data).map((e) => ({ ...e, meal })),
+    )
 
   const remove = (item) => {
     if (window.confirm(`Zmazať „${item.name}“?`)) store.removeItem(day, item.id)
@@ -51,6 +59,15 @@ export default function DayScreen({ store }) {
                 + Pridať
               </button>
             </div>
+            {list.length === 0 && quick(m).length > 0 && (
+              <div className="chips quick">
+                {quick(m).map((t) => (
+                  <button key={t.id} onClick={() => addTemplate(t, m)}>
+                    ⚡ {t.name}
+                  </button>
+                ))}
+              </div>
+            )}
             {list.length > 0 && (
               <ul className="items">
                 {list.map((i) => (
@@ -83,6 +100,10 @@ export default function DayScreen({ store }) {
           onClose={() => setAdding(null)}
           onSave={(item) => {
             store.addItem(day, item)
+            setAdding(null)
+          }}
+          onSaveMany={(list) => {
+            store.addItems(day, list)
             setAdding(null)
           }}
         />

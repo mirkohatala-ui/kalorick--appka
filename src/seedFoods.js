@@ -29,4 +29,80 @@ export const SEED_FOODS = [
   f('Jablko', '', 52, 0.3, 14, 0.2, 180, '1 kus'),
   f('Kefír', '', 50, 3.3, 4.5, 2, 400, 'veľký pohár'),
   f('Med', '', 304, 0.3, 82, 0, 20, 'lyžica'),
+  // Ingrediencie na rizoto
+  f('Ryža arborio (surová)', '', 350, 7, 78, 0.6, 75, 'porcia'),
+  f('Kurací vývar', '', 5, 0.6, 0.4, 0.2, 250, 'hrnček'),
+  f('Kuracie prsia (surové)', '', 110, 23, 0, 1.5, 125, 'porcia'),
+  f('Šampiňóny', '', 22, 3.1, 3.3, 0.3, 100, 'hrsť'),
+  f('Cibuľa', '', 40, 1.1, 9.3, 0.1, 110, '1 kus'),
+  f('Cesnak', '', 149, 6.4, 33, 0.5, 5, '1 strúčik'),
+  f('Olivový olej', '', 884, 0, 0, 100, 13, 'polievková lyžica'),
+  f('Parmezán', '', 392, 35.8, 3.2, 25.8, 20, 'porcia'),
+  f('Hrášok mrazený', '', 77, 5.2, 13.6, 0.4, 100, 'porcia'),
+]
+
+// Recepty: ingrediencie odkazujú na potraviny podľa názvu (pri prvom spustení sa prepoja).
+export const SEED_RECIPES = [
+  {
+    name: 'Rizoto s kuracím a hubami',
+    portions: 4,
+    ingredients: [
+      ['Ryža arborio (surová)', 300],
+      ['Kurací vývar', 900],
+      ['Kuracie prsia (surové)', 500],
+      ['Šampiňóny', 250],
+      ['Cibuľa', 110],
+      ['Cesnak', 10],
+      ['Olivový olej', 26],
+      ['Maslo', 40],
+      ['Parmezán', 60],
+      ['Hrášok mrazený', 100],
+    ],
+  },
+  {
+    name: 'Overnight oats',
+    portions: 5,
+    ingredients: [
+      ['Ovsené vločky', 400],
+      ['Mlieko polotučné 1,5 %', 1250],
+      ['Tvaroh polotučný', 750],
+      ['Banán', 600],
+      ['Arašidové maslo', 100],
+    ],
+  },
+  { name: 'Vajcia natvrdo', portions: 10, ingredients: [['Vajce natvrdo', 550]] },
+]
+
+// Šablóny: [typ, názov, množstvo] – typ 'f' = potravina v gramoch, 'r' = recept v porciách
+export const SEED_TEMPLATES = [
+  { name: 'Overnight oats', meal: 'Raňajky', items: [['r', 'Overnight oats', 1]] },
+  {
+    name: 'Vajcia, chlieb s maslom, jablko',
+    meal: 'Desiata',
+    items: [
+      ['r', 'Vajcia natvrdo', 2],
+      ['f', 'Chlieb', 80],
+      ['f', 'Maslo', 10],
+      ['f', 'Jablko', 180],
+    ],
+  },
+  {
+    name: 'Smoothie s kefírom',
+    meal: 'Olovrant',
+    items: [
+      ['f', 'Kefír', 400],
+      ['f', 'Banán', 120],
+      ['f', 'Ovsené vločky', 30],
+      ['f', 'Med', 20],
+    ],
+  },
+  {
+    name: 'Tvaroh s medom',
+    meal: 'Pred spaním',
+    items: [
+      ['f', 'Tvaroh polotučný', 125],
+      ['f', 'Med', 10],
+    ],
+  },
+  { name: 'Pohár kefíru', meal: 'Pred spaním', items: [['f', 'Kefír', 250]] },
 ]

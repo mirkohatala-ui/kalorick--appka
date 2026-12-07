@@ -6,7 +6,11 @@ export const grams = (n) => nf1.format(n || 0)
 
 // "12,5" aj "12.5" -> 12.5 ; prázdne -> 0
 export function parseNum(s) {
-  const n = parseFloat(String(s ?? '').replace(/\s/g, '').replace(',', '.'))
+  const n = parseFloat(
+    String(s ?? '')
+      .replace(/\s/g, '')
+      .replace(',', '.'),
+  )
   return Number.isFinite(n) ? n : 0
 }
 

@@ -10,7 +10,8 @@ export default function AmountForm({ meal, food, onSave, onBack }) {
   const quick = [
     food.servingG && { label: `${food.servingName || 'porcia'} (${grams(food.servingG)} g)`, g: food.servingG },
     food.servingG && { label: `2× (${grams(food.servingG * 2)} g)`, g: food.servingG * 2 },
-    food.packageG && food.packageG !== food.servingG && { label: `celé balenie (${grams(food.packageG)} g)`, g: food.packageG },
+    food.packageG &&
+      food.packageG !== food.servingG && { label: `celé balenie (${grams(food.packageG)} g)`, g: food.packageG },
     { label: '100 g', g: 100 },
   ].filter(Boolean)
 
@@ -37,7 +38,12 @@ export default function AmountForm({ meal, food, onSave, onBack }) {
 
       <div className="chips">
         {quick.map((q) => (
-          <button type="button" key={q.label} className={g === q.g ? 'on' : ''} onClick={() => setAmount(String(q.g).replace('.', ','))}>
+          <button
+            type="button"
+            key={q.label}
+            className={g === q.g ? 'on' : ''}
+            onClick={() => setAmount(String(q.g).replace('.', ','))}
+          >
             {q.label}
           </button>
         ))}

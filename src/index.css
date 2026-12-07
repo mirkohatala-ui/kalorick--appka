@@ -226,3 +226,13 @@ button { font: inherit; }
 .scan-btn .searchbar { flex: 1; margin: 0; }
 .scan-btn button { min-width: 56px; min-height: 48px; border: none; border-radius: 12px; background: var(--green); color: white; font-size: 22px; }
 .info { background: #ebf8ff; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 10px; }
+
+/* Recepty a šablóny */
+.qty-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; }
+.qty-name { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.qty-row input { width: 76px; font-size: 17px; min-height: 42px; padding: 0 8px; border: 1px solid #cbd5e0; border-radius: 8px; text-align: right; }
+.qty-unit { width: 34px; font-size: 13px; color: var(--muted); }
+.field select { font-size: 17px; min-height: 48px; padding: 0 12px; border: 1px solid #cbd5e0; border-radius: 10px; background: white; color: var(--text); }
+.chips.quick { margin: 10px 0 0; }
+.chips.quick button { border-color: var(--green); color: var(--green); }
+.primary + .muted { margin: 10px 4px; }

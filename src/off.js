@@ -1,7 +1,8 @@
 // Open Food Facts: vyhľadávanie a načítanie produktu podľa čiarového kódu.
 // Limity OFF: max ~10 vyhľadávaní a ~15 produktov za minútu, preto hľadáme až po stlačení tlačidla.
 
-const FIELDS = 'code,product_name,product_name_sk,product_name_cs,brands,quantity,serving_size,serving_quantity,nutriments'
+const FIELDS =
+  'code,product_name,product_name_sk,product_name_cs,brands,quantity,serving_size,serving_quantity,nutriments'
 
 function num(v) {
   const n = typeof v === 'string' ? parseFloat(v.replace(',', '.')) : v
@@ -10,7 +11,10 @@ function num(v) {
 
 // "450 g", "0,5 l", "500 ml", "1 kg" -> gramy (ml) ; inak null
 function packageGrams(q) {
-  const m = String(q || '').toLowerCase().replace(',', '.').match(/^\s*([\d.]+)\s*(g|ml|kg|l)\b/)
+  const m = String(q || '')
+    .toLowerCase()
+    .replace(',', '.')
+    .match(/^\s*([\d.]+)\s*(g|ml|kg|l)\b/)
   if (!m) return null
   const n = parseFloat(m[1])
   return m[2] === 'kg' || m[2] === 'l' ? n * 1000 : n
